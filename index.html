@@ -344,6 +344,16 @@ section {
     background: var(--pink);
 }
 
+.activity-note {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 9px 20px;
+    color: var(--muted);
+    background: #f1eaf6;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
 /* FOOTER */
 footer {
     text-align: center;
@@ -408,7 +418,7 @@ footer span {
 <body>
 
 <!-- NAVIGATION -->
-<nav>
+<nav aria-label="Main navigation">
     <div class="logo">CM.</div>
     <ul>
         <li><a href="#home">Home</a></li>
@@ -739,11 +749,11 @@ Tahimik na ilantad ang lihim na dala, crush.
             <div class="icon">📖</div>
             <h3>Story in a Book</h3>
             <p>
-                A collection of stories and creative
-                book-related activities that showcase
-                my imagination and creativity.
+                A story presented in a book-inspired
+                webpage, featuring Chapter 1 and my
+                student information.
             </p>
-            <a href="#" target="_blank">View My Story →</a>
+            <a href="Story.html" target="_blank" rel="noopener noreferrer">Read My Story →</a>
         </div>
 
         <div class="activity-card">
@@ -754,7 +764,7 @@ Tahimik na ilantad ang lihim na dala, crush.
                 ingredients, procedures, and food
                 preparation through a creative webpage.
             </p>
-            <a href="Recipe.html" target="_blank">View My Recipe →</a>
+            <a href="Recipe.html" target="_blank" rel="noopener noreferrer">View My Recipe →</a>
         </div>
 
         <div class="activity-card">
@@ -765,18 +775,7 @@ Tahimik na ilantad ang lihim na dala, crush.
                 and CSS, including ordering forms
                 and other interactive projects.
             </p>
-            <a href="Form.html" target="_blank">View My Forms →</a>
-        </div>
-
-        <div class="activity-card">
-            <div class="icon">💻</div>
-            <h3>Bike Quiz</h3>
-            <p>
-                My other laboratory exercises,
-                coding activities, programming tasks,
-                and school projects.
-            </p>
-            <a href="BIKE_QUIZ" target="_blank">View My Activities →</a>
+            <a href="Form.html" target="_blank" rel="noopener noreferrer">View My Forms →</a>
         </div>
 
     </div>
