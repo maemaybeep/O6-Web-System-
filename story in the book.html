@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Story in the Book</title>
+
+    <style>
+        /* ===== WHOLE WEBPAGE ===== */
+        body {
+            margin: 0;
+            padding: 40px 15px;
+            background-color: #d8c3a5;
+            background-image:
+                radial-gradient(
+                    ellipse at top left,
+                    #f3e8d2,
+                    transparent 70%
+                );
+            font-family: Georgia, "Times New Roman", serif;
+            color: #463426;
+        }
+
+        /* ===== BOOK CONTAINER ===== */
+        .book {
+            max-width: 780px;
+            margin: 20px auto;
+            padding: 45px 40px;
+            position: relative;
+
+            background-color: #fff8e9;
+
+            background-image:
+                linear-gradient(
+                    to right,
+                    rgba(117, 78, 45, 0.12),
+                    transparent 7%,
+                    transparent 93%,
+                    rgba(117, 78, 45, 0.10)
+                );
+
+            border: 1px solid #b89a70;
+            border-radius: 5px 12px 12px 5px;
+
+            box-shadow:
+                -8px 8px 0 #b69a74,
+                -12px 12px 0 #8c6c4b,
+                0 18px 35px rgba(58, 39, 20, 0.30);
+        }
+
+        /* Decorative book border */
+        .book::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+
+            border: 1px solid #c7a779;
+            pointer-events: none;
+        }
+
+        /* ===== BOOK TITLE ===== */
+        h1 {
+            text-align: center;
+            font-size: 34px;
+            color: #654321;
+
+            margin: 0;
+            padding: 10px 5px 20px;
+
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        /* Decorative line below title */
+        .decoration {
+            text-align: center;
+            color: #a67c52;
+            font-size: 22px;
+            margin: 0 0 15px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #b89a70;
+            margin: 15px 0 25px;
+        }
+
+        /* ===== CHAPTER HEADING ===== */
+        h2 {
+            font-size: 25px;
+            color: #704b2b;
+
+            border-bottom: 1px solid #d1b58d;
+            padding-bottom: 10px;
+            margin-top: 25px;
+        }
+
+        /* ===== STORY PARAGRAPHS ===== */
+        p {
+            font-size: 17px;
+            line-height: 1.9;
+            text-align: justify;
+            margin: 20px 5px;
+        }
+
+        /* Indent the beginning of each paragraph */
+        .story-text p {
+            text-indent: 35px;
+        }
+
+        /* Italicized book and journal titles */
+        .book-title {
+            font-style: italic;
+        }
+
+        /* ===== SUBMITTED BY SECTION ===== */
+        .submitted {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px 15px;
+
+            background-color: #f0e1c8;
+            border: 1px solid #c7a779;
+            border-radius: 8px;
+        }
+
+        .submitted-label {
+            font-size: 18px;
+            color: #654321;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* ===== YOUR PHOTO ===== */
+        .story-image {
+            display: block;
+
+            width: 180px;
+            height: 220px;
+
+            object-fit: cover;
+            object-position: center 40%;
+
+            margin: 20px auto 12px;
+
+            border: 5px solid #fff8e9;
+            outline: 2px solid #a67c52;
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 5px 12px rgba(0, 0, 0, 0.20);
+        }
+
+        /* Your name below the photo */
+        .student-name {
+            font-size: 21px;
+            font-weight: bold;
+            text-align: center;
+
+            color: #704b2b;
+            letter-spacing: 2px;
+
+            margin: 15px 0 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #927451;
+
+            margin-top: 30px;
+            padding-top: 15px;
+
+            border-top: 1px solid #d1b58d;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .book {
+                padding: 30px 22px;
+                margin: 12px auto;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+            p {                font-size: 16px;
+                line-height: 1.8;
+            }
+
+            .story-image {
+                width: 155px;
+                height: 190px;
+            }
+        }
+   </style>
+</head>
+
+<body>
+
+    <!-- BOOK DESIGN -->
+    <main class="book">
+
+        <!-- TITLE -->
+        <h1>The Story in the Book</h1>
+
+        <div class="decoration">
+            ❦ ❦ ❦
+        </div>
+
+        <hr>
+
+        <!-- CHAPTER 1 -->
+        <h2>Chapter 1</h2>
+
+        <!-- STORY CONTENT -->
+        <div class="story-text">
+
+            <p>
+                Molly had been staring out of her window for about
+                an hour now. On her desk, lying between the copies
+                of <i class="book-title">Nature</i>,
+               <i class="book-title">New Scientist</i>, and all
+                the other scientific journals her work had
+                appeared in, was a well-thumbed copy of
+                <i class="book-title">On The Road</i>.
+                It had been Molly's favourite book since college,
+                and the longer she spent in these four walls,
+                the more she felt she needed to be free.
+            </p>
+
+            <p>
+                She had spent the last ten years in this room,
+                sitting under a poster with an Oscar Wilde quote
+                proclaiming that "Work is the refuge of people 
+                who have nothing better to do". Although many
+                considered her pioneering work, unraveling the
+                secrets of the Llama <abbr tu  title="Debxyribonulic acid"></abbr>, 
+                to be an outstanding
+                achievement, Molly did think she had something
+                better to do.
+            </p>
+
+        </div>
+
+        <hr>
+
+        <!-- SUBMITTED BY AND PHOTO -->
+        <section class="submitted">
+
+            <p class="submitted-label">
+                Submitted by: <strong>CARIE</strong>
+            </p>
+
+            <img
+                src="Mae.jpg"
+              alt="Carie's photograph"
+                class="story-image"
+          >
+
+            <p class="student-name">
+                Ocillos Carie Mae M.
+            </p>
+
+        </section>
+
+       <!-- FOOTER -->
+        <footer>
+            ❦ &nbsp; Every book holds a story &nbsp; ❦
+        </footer>
+
+    </main>
+
+</body>
+</html>
+

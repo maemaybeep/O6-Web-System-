@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carie Mae | Student Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --purple: #a987d5;
+    --dark: #f2eafb;
+    --light: #4b3765;
+    --card: #fffaff;
+    --pink: #d99acb;
+    --muted: #766487;
+    --border: #e4d3f0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: var(--dark);
+    color: var(--light);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    color: rgba(169,135,213,0.22);
+    font-size: 95px;
+}
+
+body::before {
+    content: "✿";
+    top: 100px;
+    left: -15px;
+}
+
+body::after {
+    content: "❀";
+    bottom: 15px;
+    right: -15px;
+}
+
+/* NAVIGATION */
+nav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: rgba(255,250,255,0.96);
+    backdrop-filter: blur(12px);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 15px rgba(100,70,130,0.08);
+}
+
+.logo {
+    font-size: 22px;
+    color: var(--purple);
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    justify-content: flex-end;
+    gap: 8px 17px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--light);
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--pink);
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 100px 9%;
+    min-height: 75vh;
+    scroll-margin-top: 65px;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    color: #9874c2;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+/* HOME */
+#home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at top right, #e5d5f5, transparent 35%),
+        radial-gradient(circle at bottom left, #f8dff0, transparent 40%),
+        #f2eafb;
+}
+
+.home-content {
+    max-width: 750px;
+}
+
+.home-content .small {
+    color: #b77db2;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.home-content h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    margin: 20px 0;
+    color: #59416f;
+}
+
+.home-content h1 span {
+    color: var(--purple);
+}
+
+.home-content p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.quote {
+    margin-top: 35px;
+    padding: 25px;
+    border-left: 3px solid var(--purple);
+    background: rgba(255,255,255,0.65);
+    border-radius: 10px;
+}
+
+.quote h3 {
+    color: #bd82b5;
+}
+
+.home-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 30px;
+    background: #b99add;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-button:hover {
+    background: var(--pink);
+    transform: translateY(-3px);
+}
+
+/* ABOUT ME */
+#about, .detail-section {
+    background: #f8f2fc;
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(100,70,130,0.06);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+    box-shadow: 0 8px 22px rgba(100,70,130,0.12);
+}
+
+.card h3 {
+    color: #b77db2;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.card p, .card li {
+    color: #665477;
+}
+
+.card ul {
+    padding-left: 22px;
+}
+
+/* FAMILY IMAGES */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 25px auto 35px;
+    max-width: 900px;
+}
+
+.image-item {
+    text-align: center;
+}
+
+.image-gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid #e4d3f0;
+    box-shadow: 0 5px 15px rgba(100,70,130,0.12);
+    transition: 0.3s;
+}
+
+.image-gallery img:hover {
+    transform: scale(1.04);
+}
+
+.image-caption {
+    text-align: center;
+    color: #766487;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* FAVORITES */
+.favorite {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 5px;
+    background: #eee1f7;
+    border: 1px solid #dfc9ef;
+    border-radius: 20px;
+    color: #76568e;
+}
+
+/* SEPARATE SECTIONS */
+.detail-section {
+    min-height: 75vh;
+}
+
+.detail-section .card {
+    max-width: 850px;
+    margin: 0 auto 25px;
+}
+
+/* POEM */
+.poem {
+    max-width: 750px;
+    margin: 35px auto;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f1e5f8);
+}
+
+.poem p {
+    line-height: 2;
+    white-space: pre-line;
+    font-style: italic;
+}
+
+/* LAB ACTIVITIES */
+#activities {
+    background:
+        radial-gradient(circle at top left, #e9d9f5, transparent 35%),
+        #f2eafb;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.activity-card {
+    background: #fffaff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(100,70,130,0.07);
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.activity-card .icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.activity-card h3 {
+    color: #b77db2;
+    margin-bottom: 10px;
+}
+
+.activity-card p {
+    color: var(--muted);
+}
+
+.activity-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 9px 20px;
+    color: white;
+    background: #b99add;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.activity-card a:hover {
+    background: var(--pink);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #e8d9f2;
+    color: #765f89;
+    border-top: 1px solid #d9c5e9;
+}
+
+footer span {
+    color: #b77db2;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 8px 13px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 100px 6% 70px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .home-content h1 {
+        font-size: 43px;
+    }
+
+    body::before, body::after {
+        font-size: 65px;
+    }
+
+    .image-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .image-gallery img {
+        height: 170px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">CM.</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#family">My Family</a></li>
+        <li><a href="#cousins">My Cousins</a></li>
+        <li><a href="#hobbies">My Hobbies</a></li>
+        <li><a href="#personality">Personality</a></li>
+        <li><a href="#love-language">Love Language</a></li>
+        <li><a href="#favorites">Favorites</a></li>
+        <li><a href="#school">School</a></li>
+        <li><a href="#countries">Countries</a></li>
+        <li><a href="#fun">Things I Do for Fun</a></li>
+        <li><a href="#activities">Lab Activities</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+    <div class="home-content">
+        <p class="small">WELCOME TO MY PERSONAL SPACE</p>
+        <h1>I'm <span>Carie Mae.</span></h1>
+
+        <p>
+            This page is only for someone who's willing
+            to know everything about me.
+            A little space where I share my personality,
+            interests, memories, and journey as a student.
+        </p>
+
+        <div class="quote">
+            <h3>Isaiah 60:22</h3>
+            <p>
+                "When the time is right,
+                I, the Lord, will make it happen."
+            </p>
+        </div>
+
+        <a href="#about" class="home-button">
+            Get to know me ↓
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="subtitle">
+        A little introduction about the person behind this website.
+    </p>
+
+    <div class="card">
+        <h3>♡ Personal Information</h3>
+        <p><b>Name:</b> Carie Mae M. Ocillos</p>
+        <p><b>Nickname:</b> Depends on people</p>
+        <p><b>Birthday:</b> April 1, 2005</p>
+        <p><b>Birthplace:</b> Oriental Mindoro</p>
+        <p><b>Personality:</b> Introvert</p>
+    </div>
+
+    <div class="card">
+        <h3>♡ Things I Like</h3>
+        <div class="favorite">Reading</div>
+        <div class="favorite">Watching movies</div>
+        <div class="favorite">Admiring God's creation</div>
+        <div class="favorite">Eating</div>
+        <div class="favorite">Shopping</div>
+        <div class="favorite">Darkness</div>
+        <div class="favorite">The sky</div>
+        <div class="favorite">Daydreaming</div>
+    </div>
+
+    <div class="card">
+        <h3>♡ Things I Dislike</h3>
+        <ul>
+            <li>Too much light</li>
+            <li>Too much noise</li>
+            <li>Mud</li>
+            <li>Fishy smell</li>
+        </ul>
+    </div>
+
+    <div class="card poem">
+        <h3>♡ A Little Piece of My Mind</h3>
+        <p>
+Nung muling nagtagpo ang ating mga mata
+May kung anong tensyon na hindi mabasa
+Isang pakiramdam na kakaiba
+Na tila may kung anong humihila
+Sakin upang pagmasdan ka pa
+Sa kabila nito ay dahan-dahang bumilis ang kaba
+Parang hangin ay limitado sa paghinga
+Na may halong init sa pisngi at pamumula
+Kamay ko din ay di mapigilang mamasa
+Ngunit minuto lang ay muli itong kumalma
+Siguro'y nakilala na ng puso ang kapareha
+Dahil di man lang nakaramdam ng duda
+Laman lang ng isip ay salitang "siya na talaga"
+Hindi ko alam kung nahalata mo na ba!
+Ang pagbabago ng ekspresyon sa mukha
+Dahil nasilayan kung ngumiti ka
+Na puno ng di mabigkas na mga salita
+Habang bumubulong sa sarili nitong wika
+Tahimik na ilantad ang lihim na dala, crush.
+        </p>
+        <p style="margin-top:20px;color:#bd82b5;">
+            — A little poem written by me ♡
+        </p>
+    </div>
+</section>
+
+<!-- FAMILY -->
+<section class="detail-section" id="family">
+    <h2 class="section-title">My Family</h2>
+    <p class="subtitle">The people who are important in my life.</p>
+
+    <!-- ONLY FAMILY AND PET PHOTOS ARE KEPT -->
+    <div class="image-gallery">
+        <div class="image-item">
+            <img src="my family.jpg" alt="My Family">
+            <p class="image-caption">My Family ♡</p>
+        </div>
+
+        <div class="image-item">
+            <img src="pet.jpg" alt="Our Pets">
+            <p class="image-caption">Our Pets</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>♡ My Family</h3>
+        <p>My family is one of the important parts of my life.</p>
+        <ul>
+            <li>Mother – Housewife</li>
+            <li>Father – CAFGO / Farmer</li>
+            <li>Six siblings</li>
+        </ul>
+        <p style="margin-top:15px;">
+            I don't have a pet of my own,
+            but we have cats and dogs at home.
+        </p>
+    </div>
+</section>
+
+<!-- COUSINS -->
+<section class="detail-section" id="cousins">
+    <h2 class="section-title">My Cousins</h2>
+    <p class="subtitle">
+        Special memories and moments with my cousins.
+    </p>
+
+    <div class="card">
+        <h3>♡ My Cousins</h3>
+        <p>
+            My cousins are among the people who make
+            my life more memorable. Spending time with
+            them gives me happiness and creates
+            memories that I will always treasure.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>♡ Things We Enjoy Together</h3>
+        <ul>
+            <li>Talking and sharing stories</li>
+            <li>Laughing at random things</li>
+            <li>Spending time together</li>
+            <li>Watching videos</li>
+            <li>Making unforgettable memories</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>♡ Little Memories</h3>
+        <p>
+            It's not always about doing something special.
+            Sometimes, the simplest moments become
+            the most unforgettable memories.
+        </p>
+        <p style="margin-top:15px;">
+            I'm grateful for every moment we share.
+        </p>
+    </div>
+</section>
+
+<!-- HOBBIES -->
+<section class="detail-section" id="hobbies">
+    <h2 class="section-title">My Hobbies</h2>
+    <p class="subtitle">Things I enjoy doing in my free time.</p>
+
+    <div class="card">
+        <h3>♡ My Hobbies</h3>
+        <ul>
+            <li>Writing letters</li>
+            <li>Reading books</li>
+            <li>Listening to music</li>
+            <li>Taking photos of the sky</li>
+            <li>Making a scrapbook</li>
+            <li>Writing and journaling</li>
+        </ul>
+    </div>
+</section>
+
+<!-- PERSONALITY -->
+<section class="detail-section" id="personality">
+    <h2 class="section-title">My Personality</h2>
+    <p class="subtitle">A little description of who I am.</p>
+
+    <div class="card">
+        <h3>♡ My Personality</h3>
+        <ul>
+            <li>I love saying thank you.</li>
+            <li>I enjoy spending time with myself.</li>
+            <li>I'm quiet but can be talkative depending on the person.</li>
+            <li>I limit the number of people I call friends.</li>
+            <li>I may look grumpy outside, but I love laughing.</li>
+            <li>I'm a good listener.</li>
+            <li>I easily lose energy in public.</li>
+            <li>I appreciate small gestures.</li>
+            <li>I can be brutally honest.</li>
+            <li>I'm understanding and kind.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- LOVE LANGUAGE -->
+<section class="detail-section" id="love-language">
+    <h2 class="section-title">Love Language</h2>
+    <p class="subtitle">How I express my affection.</p>
+
+    <div class="card">
+        <h3>♡ Love Language</h3>
+        <ul>
+            <li>Giving gifts</li>
+            <li>Quality time</li>
+        </ul>
+        <p style="margin-top:15px;">
+            I love surprising and giving gifts
+            to the people I love because
+            that's how I show my affection.
+        </p>
+    </div>
+</section>
+
+<!-- FAVORITES -->
+<section class="detail-section" id="favorites">
+    <h2 class="section-title">My Favorites</h2>
+    <p class="subtitle">Some of my favorite things.</p>
+
+    <div class="card">
+        <h3>♡ My Favorites</h3>
+        <p><b>Food:</b> Spaghetti, ice cream, bread</p>
+        <p><b>Dish:</b> Chopsuey, paksiw</p>
+        <p><b>Fruits:</b> Guava, avocado</p>
+        <p><b>Flavors:</b> Caramel, chocolate, milk</p>
+        <p><b>Flowers:</b> Tulips, red roses</p>
+        <p><b>Colors:</b> Purple, red, black, blue</p>
+        <p><b>Scent:</b> Vanilla</p>
+        <p><b>Game:</b> Minecraft</p>
+        <p><b>Number:</b> 3</p>
+        <p><b>Sport:</b> Basketball</p>
+        <p><b>Subject:</b> Science</p>
+    </div>
+</section>
+
+<!-- SCHOOL -->
+<section class="detail-section" id="school">
+    <h2 class="section-title">Things I Like About School</h2>
+    <p class="subtitle">Little things that make school enjoyable.</p>
+
+    <div class="card">
+        <h3>♡ Things I Like About School</h3>
+        <ul>
+            <li>Seeing my crush</li>
+            <li>School events</li>
+            <li>Just being there</li>
+            <li>Using computers</li>
+            <li>When classes end early</li>
+        </ul>
+    </div>
+</section>
+
+<!-- COUNTRIES -->
+<section class="detail-section" id="countries">
+    <h2 class="section-title">Countries I Wanna Visit</h2>
+    <p class="subtitle">Places I dream of exploring someday.</p>
+
+    <div class="card">
+        <h3>♡ Countries I Wanna Visit</h3>
+        <ul>
+            <li>🇯🇵 Japan</li>
+            <li>🇹🇭 Thailand</li>
+            <li>🇳🇿 New Zealand</li>
+        </ul>
+    </div>
+</section>
+
+<!-- THINGS I DO FOR FUN -->
+<section class="detail-section" id="fun">
+    <h2 class="section-title">Things I Do for Fun</h2>
+    <p class="subtitle">Simple things that make me happy.</p>
+
+    <div class="card">
+        <h3>♡ Things I Do for Fun</h3>
+        <ul>
+            <li>Writing and journaling</li>
+            <li>Taking photos</li>
+            <li>Relaxing and daydreaming</li>
+            <li>Walking outside at night</li>
+            <li>Spending time with my cousins</li>
+            <li>Watching memorable videos</li>
+            <li>Taking videos of myself</li>
+        </ul>
+    </div>
+</section>
+
+<!-- LAB ACTIVITIES -->
+<section id="activities">
+    <h2 class="section-title">My Lab Activities</h2>
+    <p class="subtitle">
+        Every activity is a part of my learning journey.
+        Here's a collection of my works and experiences.
+    </p>
+
+    <div class="activity-grid">
+
+        <div class="activity-card">
+            <div class="icon">📖</div>
+            <h3>Story in a Book</h3>
+            <p>
+                A collection of stories and creative
+                book-related activities that showcase
+                my imagination and creativity.
+            </p>
+            <a href="#" target="_blank">View My Story →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="icon">🍓</div>
+            <h3>Recipe</h3>
+            <p>
+                A recipe project where I present
+                ingredients, procedures, and food
+                preparation through a creative webpage.
+            </p>
+            <a href="Recipe.html" target="_blank">View My Recipe →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="icon">📝</div>
+            <h3>Forms</h3>
+            <p>
+                Different forms created using HTML
+                and CSS, including ordering forms
+                and other interactive projects.
+            </p>
+            <a href="#" target="_blank">View My Forms →</a>
+        </div>
+
+        <div class="activity-card">
+            <div class="icon">💻</div>
+            <h3>Activities</h3>
+            <p>
+                My other laboratory exercises,
+                coding activities, programming tasks,
+                and school projects.
+            </p>
+            <a href="#" target="_blank">View My Activities →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Made with ♡ by <span>Carie Mae</span></p>
+    <p>© 2026 | My Personal Student Portfolio</p>
+    <p>Thank you for visiting my little space!</p>
+</footer>
+
+</body>
+</html>
+Compose
+Write to Carie Mae M. Ocillos

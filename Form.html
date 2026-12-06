@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halo-Halo Heaven | Ordering Form</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --ube: #713b86;
+      --ube-dark: #4e2862;
+      --pink: #ef9db8;
+      --mango: #ffc857;
+      --cream: #fff8e9;
+      --brown: #68452f;
+      --mint: #a8d8b9;
+    }
+
+    body {
+     margin: 0;
+      padding: 24px 14px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: var(--brown);
+      background:
+                linear-gradient(rgba(30,15,35, 0.35),rgba(30, 15, 35, 0.35));
+               url("halo-halo.jpg") center center / cover fixed no-repeat;
+			   padding: 40px 18px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 12px auto;
+      overflow: hidden;
+      background: rgba(255, 251, 241, .97);
+      border: 5px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      box-shadow: 0 16px 40px rgba(82, 44, 78, .22);
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 30px 20px 25px;
+     color: white;
+      background: linear-gradient(125deg, #65347b, #a64f91 55%, #e58a9f);
+}
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      letter-spacing: .5px;
+      text-shadow: 0 3px 0 rgba(54, 24, 64, .18);
+    }
+
+    .hero p { margin: 9px 0 0; color: #fff4df; }
+    .hero-art { font-size: 2.1rem; margin-bottom: 8px; letter-spacing: 5px; }
+
+    .content { padding: 25px clamp(17px, 5vw, 38px) 30px; }
+
+    .intro {
+      text-align: center;
+      margin: 0 auto 22px;
+     max-width: 560px;
+      line-height: 1.55;
+    }
+
+    h3 {
+      margin: 27px 0 12px;
+      padding: 10px 13px;
+      color: var(--ube-dark);
+      background: linear-gradient(90deg, #f4d9eb, #fff0d2);
+      border-left: 5px solid var(--pink);
+      border-radius: 9px;
+      font-size: 1.08rem;    }
+
+    label { display: inline-block; margin: 7px 0 5px; font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+     padding: 11px 12px;
+      border: 1.5px solid #dfc5d5;
+     border-radius: 10px;
+     background: #fff;
+      color: #493345;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #a65c99;
+      box-shadow: 0 0 0 3px rgba(166, 92, 153, .13);
+    }
+
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 5px 14px 5px 0;
+      padding: 8px 11px;
+      background: #fff;
+      border: 1px solid #ead8e2;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .choice input { width: auto; margin: 0; accent-color: var(--ube); }
+
+    .hint { display: block; margin-top: 5px; color: #866f7d; font-size: .88rem; }
+
+    .price-card {
+      margin-top: 22px;
+      padding: 18px;
+      text-align: center;
+      background: linear-gradient(135deg, #fff0c9, #f9d9e8);
+      border: 2px dashed #bd7d9e;
+      border-radius: 18px;
+    }
+
+    .price-card .small-title { color: #76516b; font-weight: 700; }
+    #totalPrice { margin-top: 5px; color: var(--ube-dark); font-size: 2rem; font-weight: 800; }
+
+    .payment-box {
+      margin-top: 18px;
+      padding: 17px;
+      background: #f5eafa;
+      border: 1px solid #dfc6e9;
+      border-radius: 15px;
+    }
+
+    .money-row { margin-top: 12px; }
+    .money-result {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: white;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    #changeAmount { color: #28764c; }
+    #paymentMessage { min-height: 20px; margin: 9px 2px 0; font-size: .9rem; font-weight: 700; }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    button {
+      flex: 1;
+      min-width: 145px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: transform .15s, filter .15s;
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    button[type="submit"] { color: white; background: linear-gradient(120deg, #713b86, #b04d91); }
+    button[type="reset"] { color: #563c4d; background: #f3dce8; }
+
+    footer {
+      padding: 17px;
+      text-align: center;
+      color: #fff8e9;
+      background: #674078;
+      font-size: .92rem;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 9px; }
+      .container { border-width: 3px; border-radius: 20px; }
+      .content { padding: 17px 14px 23px; }
+      .choice { margin-right: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-art" aria-hidden="true">🍨 🥭 🍠 🫘</div>
+      <h1>Halo-Halo Heaven</h1>
+      <p>Cool, colorful, and proudly Pinoy! Build your perfect halo-halo.</p>
+    </header>
+
+    <div class="content">
+      <p class="intro">
+        Make your own classic Filipino halo-halo with sweet beans, jellies,
+        fruits, leche flan, ube, and a mountain of shaved ice.
+      </p>
+
+      <form id="orderForm">
+        <h3>👤 Customer Information</h3>
+        <label for="firstName">First Name:</label>
+        <input id="firstName" type="text" autocomplete="given-name" required>
+
+        <label for="lastName">Last Name:</label>
+        <input id="lastName" type="text" autocomplete="family-name" required>
+
+        <label for="middleName">Middle Name:</label>
+        <input id="middleName" type="text">
+
+        <label for="email">Email Address:</label>
+        <input id="email" type="email" autocomplete="email" required>
+
+        <label for="contact">Contact Number:</label>
+        <input id="contact" type="tel" autocomplete="tel" required>
+
+        <label for="deliveryDate">Preferred Date of Delivery:</label>
+        <label for="deliveryTime">Preferred Time:</label>
+        <input id="deliveryTime" type="time" required>
+<h3>🍧 Choose Your Halo-Halo Size</h3>
+        <label class="choice"><input type="radio" name="size" value="50" required> Small — ₱50</label>
+        <label class="choice"><input type="radio" name="size" value="70"> Medium — ₱70</label>
+        <label class="choice"><input type="radio" name="size" value="90"> Large — ₱90</label>
+
+        <h3>🥭 Choose Your Toppings</h3>
+        <label class="choice"><input type="checkbox" name="ingredients" value="Ube"> Ube</label>
+        <label class="choice"><input type="checkbox" name="ingredients" value="Leche flan"> Leche flan</label>
+<label class="choice"><input type="checkbox" name="ingredients" value="Nata de coco"> Nata de coco</label>
+        <label class="choice"><input type="checkbox" name="ingredients" value="Banana"> Banana</labe<label class="choice"><input type="checkbox" name="ingredients" value="Sweet beans"> Sweet beans</label>        <label class="choice"><input type="checkbox" name="ingredients" value="Macapuno"> Macapuno</label>
+        <label class="choice"><input type="checkbox" name="ingredients" value="Pinipig"> Pinipig</label>
+        <label class="choice"><input type="checkbox" name="ingredients" value="Jelly"> Jelly</label>
+        <label class="choice"><input type="checkbox" name="ingredients" value="Ice cream"> Ice cream</label>
+        <label class="choice"><input type="checkbox" name="ingredients" value="Rice crispies"> Rice crispies</label>
+
+        <h3>🧊 Ice Preference</h3>
+        <label class="choice"><input type="radio" name="ice" value="Regular" required> Regular Ice</label>
+        <label class="choice"><input type="radio" name="ice" value="Less"> Less Ice</label>
+        <label class="choice"><input type="radio" name="ice" value="No ice"> No Ice</label>
+
+        <h3>🍯 Sweetness Level</h3>
+        <label class="choice"><input type="radio" name="sweetness" value="Regular" required> Regular</label>
+        <label class="choice"><input type="radio" name="sweetness" value="Less sweet"> Less Sweet</label>
+        <label class="choice"><input type="radio" name="sweetness" value="Extra sweet"> Extra Sweet</label>
+
+        <h3>🛍️ Order Quantity</h3>
+        <label for="quantity">Number of cups:</label>
+        <input id="quantity" type="number" min="1" max="50" value="1" required>
+        <span class="hint">Choose how many cups you want to order (maximum 50).</span>
+
+        <div class="price-card">
+          <div class="small-title">YOUR ORDER TOTAL</div>
+          <div id="totalPrice">₱0.00</div>
+         <span class="hint">Size price × number of cups</span>
+       </div>
+
+        <h3>💵 Payment Details</h3>
+        <label class="choice"><input type="radio" name="payment" value="Cash" required> Cash</label>
+        <label class="choice"><input type="radio" name="payment" value="Card"> Card</label>
+
+        <div class="payment-box">
+          <div class="money-row">
+            <label for="amountPaid">Amount of Money Received (₱):</label>
+            <input id="amountPaid" type="number" min="0" step="0.01" placeholder="Enter amount paid">
+          </div>
+          <div class="money-result">
+            <span>Total:</span><span id="paymentTotal">₱0.00</span>
+          </div>
+          <div class="money-result">
+            <span>Change:</span><span id="changeAmount">₱0.00</span>
+          </div>
+          <p id="paymentMessage" aria-live="polite">Enter the amount received to calculate the change.</p>
+        </div>
+
+        <h3>📝 Special Instructions</h3>
+        <label for="instructions">Additional Requests:</label>
+        <textarea id="instructions" rows="4" placeholder="Example: Please add extra leche flan..."></textarea>
+
+        <div class="buttons">
+          <button type="submit">Place My Order 🍧</button>
+          <button type="reset">Reset Form</button>
+        </div>
+      </form>
+    </div>
+
+    <footer>Salamat! Thank you for choosing Halo-Halo Heaven! 💜</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("orderForm");
+    const quantityInput = document.getElementById("quantity");
+    const totalPrice = document.getElementById("totalPrice");
+    const paymentTotal = document.getElementById("paymentTotal");
+    const amountPaid = document.getElementById("amountPaid");
+    const changeAmount = document.getElementById("changeAmount");
+    const paymentMessage = document.getElementById("paymentMessage");
+    const dateInput = document.getElementById("deliveryDate");
+
+    // Do not allow a delivery date earlier than today.
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+     .toISOString().split("T")[0];
+  dateInput.min = localToday;
+
+    function getTotal() {
+      const selectedSize = document.querySelector('input[name="size"]:checked');
+      const pricePerCup = selectedSize ? Number(selectedSize.value) : 0;
+      const quantity = Math.max(1, Number(quantityInput.value) || 1);
+      return pricePerCup * quantity;
+    }
+
+    function calculateTotal() {
+      const total = getTotal();
+     totalPrice.textContent = ₱${total.toFixed(2)};
+      paymentTotal.textContent = ₱${total.toFixed(2)};
+      calculateChange();
+    }
+
+   function calculateChange() {
+      const total = getTotal();
+      const paid = Number(amountPaid.value);
+      const hasAmount = amountPaid.value.trim() !== "";
+
+      if (!hasAmount) {
+        changeAmount.textContent = "₱0.00";
+        paymentMessage.textContent = "Enter the amount received to calculate the change.";
+        paymentMessage.style.color = "#866f7d";
+        return;
+      }
+      const difference = paid - total;
+
+      if (difference >= 0) {
+        changeAmount.textContent = ₱${difference.toFixed(2)};
+        paymentMessage.textContent = "Payment is enough. You can give the customer their change.";
+      paymentMessage.style.color = "#28764c";
+      } else {
+        changeAmount.textContent = "₱0.00";
+        paymentMessage.textContent = Insufficient payment. Customer still owes ₱${Math.abs(difference).toFixed(2)}.;
+        paymentMessage.style.color = "#b13b45";
+      }
+   }
+
+    form.addEventListener("change", calculateTotal);
+    quantityInput.addEventListener("input", calculateTotal);
+    amountPaid.addEventListener("input", calculateChange);
+    form.addEventListener("reset", () => {
+      setTimeout(() => {        totalPrice.textContent = "₱0.00";
+        paymentTotal.textContent = "₱0.00";
+        changeAmount.textContent = "₱0.00";
+        paymentMessage.textContent = "Enter the amount received to calculate the change.";
+        paymentMessage.style.color = "#866f7d";
+      }, 0);
+    });
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      calculateTotal();
+      const total = getTotal();
+      const paid = Number(amountPaid.value);
+      const payment = document.querySelector('input[name="payment"]:checked');      const size = document.querySelector('input[name="size"]:checked');
+
+      if (!size) {
+        alert("Please choose a halo-halo size.");        return;
+      }
+
+      if (amountPaid.value.trim() === "" || paid < total) {
+        alert("Please enter an amount that is equal to or greater than the total price.");
+        amountPaid.focus();
+        return;
+      }
+
+      const ingredients = [...document.querySelectorAll('input[name="ingredients"]:checked')]
+        .map(item => item.value).join(", ") || "None";
+
+      alert(
+        "Thank you for your order, " + document.getElementById("firstName").value + "!\n\n" +
+        "Size: " + size.parentElement.textContent.trim() + "\n" +
+       "Quantity: " + quantityInput.value + "\n" +
+        "Toppings: " + ingredients + "\n" +
+        "Payment Method: " + payment.value + "\n" +
+       "Total: ₱" + total.toFixed(2) + "\n" +
+        "Amount Paid: ₱" + paid.toFixed(2) + "\n" +
+        "Change: ₱" + (paid - total).toFixed(2)
+     );
+    });
+  </script>
+</body>
+</html>
+Compose
+Write to Carie Mae M. Ocillos
+Compose
+Write to Carie Mae M. Ocillos
